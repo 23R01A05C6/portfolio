@@ -1,0 +1,11 @@
+.cert-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:18px;
+}
+
+.cert-grid img{
+width:100%;
+border-radius:10px;
+cursor:pointer;
+}

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vikas Reddy Undi | Software Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== LAVENDER THEME ===== */
+
+body{
+margin:0;
+font-family:Poppins;
+color:#f5f3ff;
+background:linear-gradient(-45deg,#2e1065,#4c1d95,#312e81,#3b0764);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+:root{
+
+/* Glass card background */
+--glass: rgba(255,255,255,0.05);
+
+/* Borders */
+--border: rgba(255,255,255,0.12);
+
+/* Primary Grey Accent */
+--accent: #9ca3af;
+
+/* Darker Grey Accent */
+--accent2: #6b7280;
+
+/* Main Text */
+--text: #f3f4f6;
+
+/* Secondary Text */
+--sub: #9ca3af;
+
+}
+
+
+.container{
+max-width:1150px;
+margin:auto;
+padding:10px 20px;
+}
+
+
+/* ===== NAVBAR ===== */
+
+nav{
+position:sticky;
+top:0;
+background:rgba(30,27,75,0.7);
+backdrop-filter:blur(12px);
+border-bottom:1px solid var(--border);
+z-index:1000;
+}
+
+.nav-inner{
+display:flex;
+justify-content:space-between;
+align-items:center;
+height:70px;
+}
+
+.logo{
+font-size:24px;
+font-weight:700;
+background:linear-gradient(90deg,var(--accent),var(--accent2));
+-webkit-background-clip:text;
+color:transparent;
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+margin:0;
+padding:0;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:500;
+transition:0.3s;
+}
+
+nav a:hover{
+color:var(--accent);
+}
+
+/* ===== HERO ===== */
+
+.hero{
+padding:60px 0 40px 0;
+}
+
+
+.hero-inner{
+display:flex;
+align-items:center;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:50px;
+}
+
+.profile{
+width:260px;
+border-radius:50%;
+border:4px solid var(--accent);
+box-shadow:0 0 40px rgba(192,132,252,0.5);
+}
+
+.hero-text h1{
+font-size:48px;
+margin:0;
+}
+
+.hero-text span{
+background:linear-gradient(90deg,var(--accent),var(--accent2));
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.hero-text p{
+color:var(--sub);
+margin-top:10px;
+font-size:18px;
+}
+
+.contact span{
+display:block;
+margin-top:6px;
+color:var(--sub);
+}
+
+/* ===== BUTTONS ===== */
+
+.btn-group{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin-top:18px;
+}
+
+.btn{
+padding:12px 30px;
+background:linear-gradient(90deg,var(--accent),var(--accent2));
+border-radius:8px;
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:0.3s;
+}
+
+.btn:hover{
+transform:translateY(-4px);
+box-shadow:0 10px 20px rgba(0,0,0,0.4);
+}
+
+.btn-outline{
+padding:12px 30px;
+border-radius:8px;
+text-decoration:none;
+color:white;
+font-weight:600;
+border:1px solid var(--accent);
+transition:0.3s;
+}
+
+.btn-outline:hover{
+background:linear-gradient(90deg,var(--accent),var(--accent2));
+border:none;
+}
+
+/* ===== SECTION ===== */
+
+section{
+padding: 35px 0;
+}
+
+.section-title{
+font-size:28px;
+margin-bottom:15px;
+background:linear-gradient(90deg,var(--accent),var(--accent2));
+-webkit-background-clip:text;
+color:transparent;
+}
+
+/* ===== CARD ===== */
+
+.card{
+background:var(--glass);
+padding:25px;
+border-radius:16px;
+border:1px solid var(--border);
+backdrop-filter:blur(15px);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+border-color:var(--accent);
+}
+
+/* ===== GRID ===== */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:18px;
+}
+
+
+/* ===== CERTIFICATES ===== */
+
+.cert-grid{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.cert-item{
+width:180px;
+}
+
+.cert-item img{
+width:100%;
+height:130px;
+border-radius:12px;
+cursor:pointer;
+border:1px solid var(--border);
+transition:0.3s;
+}
+
+.cert-item img:hover{
+transform:scale(1.08);
+box-shadow:0 10px 25px rgba(192,132,252,0.5);
+}
+
+/* ===== MODAL ===== */
+
+.cert-modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100vw;
+height:100vh;
+background:rgba(0,0,0,0.97);
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+
+
+.cert-modal img{
+width:auto;
+height:auto;
+max-width:95vw;
+max-height:95vh;
+border-radius:12px;
+box-shadow:0 0 40px rgba(0,0,0,0.8);
+}
+
+
+.cert-modal span{
+position:absolute;
+top:25px;
+right:35px;
+font-size:45px;
+cursor:pointer;
+color:white;
+font-weight:bold;
+z-index:10000;
+}
+
+
+/* ===== FOOTER ===== */
+
+footer{
+text-align:center;
+padding:30px;
+border-top:1px solid var(--border);
+color:var(--sub);
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<div class="container nav-inner">
+<div class="logo">Vikas Reddy</div>
+<ul>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#internship">Internship</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#certifications">Certificates</a></li>
+</ul>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="container hero-inner">
+<img src="profile.jpeg" class="profile">
+<div class="hero-text">
+<h1>Hello, I'm <span>Vikas Reddy Undi</span></h1>
+<p>Aspiring Software Developer building scalable applications.</p>
+<div class="contact">
+<span>📞 +91 9063709401</span>
+<span>📧 undivikas@gmail.com</span>
+<span>📍 Hyderabad, India</span>
+</div>
+<div class="btn-group">
+<a href="resume.pdf" class="btn" download>Download Resume</a>
+<a href="resume.pdf" class="btn-outline" target="_blank">View Resume</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="container">
+<h2 class="section-title">Skills</h2>
+<div class="grid">
+<div class="card">Programming<br>Python, Java,C</div>
+<div class="card">Web Development<br>HTML, CSS, javascript,Bootstrap</div>
+<div class="card">Frameworks<br>Django, Flask</div>
+<div class="card">Database<br>SQL</div>
+<div class="card">Tools<br>Git, GitHub</div>
+<div class="card">Concepts<br>Data Structures, Algorithms</div>
+</div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+<div class="container">
+<h2 class="section-title">Education</h2>
+<div class="grid">
+<div class="card">B.Tech CSE<br>CMR Institute of Technology<br>2023 – 2027</div>
+<div class="card">Intermediate<br>Narayana Junior College<br>90%</div>
+<div class="card">SSC<br>Alpha High School<br>CGPA: 10.0</div>
+</div>
+</div>
+</section>
+
+<!-- INTERNSHIP -->
+<section id="internship">
+<div class="container">
+
+<h2 class="section-title">Internship Experience</h2>
+
+<div class="grid">   <!-- ADD THIS -->
+
+<div class="card">
+
+<h3 style="color:var(--accent); margin:0;">
+Web Development Intern
+</h3>
+
+<p style="color:white; margin-top:6px;">
+Cognifyz Technologies (2025)
+</p>
+
+<ul style="color:var(--sub); margin-top:12px; line-height:1.7;">
+<li>Developed responsive web interfaces using HTML, CSS, and JavaScript.</li>
+<li>Implemented dynamic frontend features.</li>
+<li>Worked with Git and modern development tools.</li>
+<li>Gained exposure to frontend and basic backend development.</li>
+</ul>
+
+</div>
+
+</div> <!-- ADD THIS -->
+
+</div>
+</section>
+
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="container">
+<h2 class="section-title">Projects</h2>
+<div class="grid">
+<div class="card">
+<h3 style="color:var(--accent);">Neighbourhood Resource Sharing</h3>
+<p style="color:var(--sub);">Developed a secure, community-focused web application for sharing resources using
+Python, Flask, and Django. Implemented trained datasets for location-based
+recommendations, enhanced accuracy, and integrated HTML, CSS, and JavaScript for the
+user interface. Applied Git for version control and collaborated on code reviews.
+</p>
+</div>
+<div class="card">
+<h3 style="color:var(--accent);">Online Plant Store</h3>
+<p style="color:var(--sub);">Designed and built a responsive online store for selling plants, including a product catalog,
+shopping cart, and easy-to-follow plant care tips. Used a clean, modular coding approach to
+keep the project well-organized and easy to maintain</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certifications">
+<div class="container">
+<h2 class="section-title">Certifications</h2>
+<div class="cert-grid">
+<div class="cert-item"><img src="cert2.jpeg" onclick="showCert(this)"></div>
+<div class="cert-item"><img src="cert3.jpeg" onclick="showCert(this)"></div>
+<div class="cert-item"><img src="cert4.jpeg" onclick="showCert(this)"></div>
+<div class="cert-item"><img src="cert5.jpg" onclick="showCert(this)"></div>
+</div>
+</div>
+</section>
+
+<div class="cert-modal" id="certModal">
+<span onclick="closeCert()">&times;</span>
+<img id="certFull">
+</div>
+
+<footer>
+© 2026 Vikas Reddy Undi | Software Developer Portfolio
+</footer>
+
+<script>
+function showCert(img){
+document.getElementById("certModal").style.display="flex";
+document.getElementById("certFull").src=img.src;
+}
+function closeCert(){
+document.getElementById("certModal").style.display="none";
+}
+
+function showInternCert(){
+document.getElementById("internModal").style.display="flex";
+}
+
+function closeInternCert(){
+document.getElementById("internModal").style.display="none";
+}
+
+function showInternCert(){
+document.getElementById("internModal").style.display="flex";
+}
+
+function closeInternCert(){
+document.getElementById("internModal").style.display="none";
+}
+
+
+</script>
+
+</body>
+</html>
